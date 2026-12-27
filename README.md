@@ -6,7 +6,19 @@
 
 > **Chỉ cần tải duy nhất 1 file cài đặt `.exe` bên dưới — không cần tải kèm thư mục mã nguồn hay cài thêm Python/Excel.**
 
-- **[Tải CustomTimetable_Setup_v1.0.0.exe (21 MB)](https://github.com/GiaHuy-2546/App_CustomTimetable/raw/main/dist/CustomTimetable_Setup_v1.0.0.exe)**
+- **[Tải CustomTimetable_Setup_v1.0.0.exe (~21 MB)](https://github.com/GiaHuy-2546/App_CustomTimetable/raw/main/dist/CustomTimetable_Setup_v1.0.0.exe)**
+
+---
+
+## Hình ảnh minh họa
+
+### Giao diện Cài đặt & Xem trước trực tiếp (Live Preview)
+![Giao diện Cài đặt CustomTimetable](docs/preview_gui.png)
+
+### Thời khóa biểu mẫu (render trực tiếp từ Excel + khung viền)
+![Thời khóa biểu mẫu](docs/preview_timetable.png)
+
+> **Lưu ý về tài nguyên GIF:** Các ảnh GIF nhân vật mặc định trong ứng dụng được tạo bằng AI từ hình ảnh trên mạng. Bạn có thể tự thay đổi bằng bất kỳ file `.gif`, `.png`, `.jpg` hoặc `.webp` nào trong mục **3. Nhân vật & Vị trí**.
 
 ---
 
@@ -21,7 +33,7 @@
   - Gắn trực tiếp vào lớp Desktop (`Progman` / `WorkerW` chứa `SHELLDLL_DefView`) nên luôn nằm dưới các ứng dụng khác và **không bị ẩn khi bấm `Win + D`**.
 - **Đọc & render trực tiếp file Excel (`.xlsx`) bằng Rust:**
   - Không cần `excel2img` hay mở Excel ngầm.
-  - Hỗ trợ lưu nhiều thời khóa biểu trong cùng 1 file Excel và **chuyển nhanh Sheet** (`HK1`, `HK2`, ..., `HK5`) ngay từ menu chuột phải hoặc giao diện Cài đặt.
+  - Đi kèm sẵn file `TKB.xlsx` mẫu trống (Thứ 2 → Thứ 6, sáng 5 tiết & chiều 5 tiết). Hỗ trợ tạo nhiều Sheet trong cùng 1 file Excel và **chuyển nhanh Sheet** ngay từ menu chuột phải hoặc giao diện Cài đặt.
   - Giữ nguyên màu nền, màu theme Excel, ô gộp (merge), đường viền, chữ đậm và font tiếng Việt (`Calibri`, `Segoe UI`, `Arial`, `Tahoma`).
   - Tự động tải lại khi bạn bấm lưu (`Ctrl + S`) trong Excel.
 - **Giao diện Cài đặt & Xem trước trực tiếp (Live Preview):**

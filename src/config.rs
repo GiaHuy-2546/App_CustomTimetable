@@ -85,7 +85,7 @@ impl Default for AppConfig {
 
         Self {
             excel_path: path_to_string(&excel),
-            sheet_name: "HK5".to_string(),
+            sheet_name: "HK1".to_string(),
             auto_reload_excel: true,
 
             sheet_col_widths: HashMap::new(),
