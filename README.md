@@ -1,84 +1,66 @@
-# CustomTimetable — Thời khóa biểu động Desktop (Rust)
+# CustomTimetable
 
-Ứng dụng **Thời khóa biểu động gắn màn hình Desktop** cho Windows, viết hoàn toàn bằng **Rust + Win32 API**, tối ưu cực nhẹ RAM và CPU, tích hợp giao diện tùy chỉnh trực quan (Live Preview) và đọc trực tiếp file Excel (`.xlsx`).
+Thời khóa biểu động gọn nhẹ trên màn hình Desktop cho Windows — bấm vào nhân vật để mở/đóng thời khóa biểu ngay trên hình nền, chỉnh lịch trực tiếp bằng Excel.
 
-## Tải về (Windows 10 / 11 64-bit)
+![Demo CustomTimetable](docs/demo.gif)
 
-> **Chỉ cần tải duy nhất 1 file cài đặt `.exe` bên dưới — không cần tải kèm thư mục mã nguồn hay cài thêm Python/Excel.**
+## Tải về
 
-- **[Tải CustomTimetable_Setup_v1.0.0.exe (~21 MB)](https://github.com/GiaHuy-2546/App_CustomTimetable/raw/main/dist/CustomTimetable_Setup_v1.0.0.exe)**
+> Chỉ cần tải **1 file `.exe` duy nhất** — không cần cài thêm Python hay phần mềm phụ nào khác.
 
----
+**[Tải CustomTimetable_Setup_v1.0.0.exe (~21 MB)](https://github.com/GiaHuy-2546/App_CustomTimetable/raw/main/dist/CustomTimetable_Setup_v1.0.0.exe)**
 
-## Hình ảnh minh họa
-
-### Giao diện Cài đặt & Xem trước trực tiếp (Live Preview)
-![Giao diện Cài đặt CustomTimetable](docs/preview_gui.png)
-
-### Thời khóa biểu mẫu (render trực tiếp từ Excel + khung viền)
-![Thời khóa biểu mẫu](docs/preview_timetable.png)
-
-> **Lưu ý về tài nguyên GIF:** Các ảnh GIF nhân vật mặc định trong ứng dụng được tạo bằng AI từ hình ảnh trên mạng. Bạn có thể tự thay đổi bằng bất kỳ file `.gif`, `.png`, `.jpg` hoặc `.webp` nào trong mục **3. Nhân vật & Vị trí**.
+*(Hỗ trợ Windows 10 / 11 64-bit)*
 
 ---
 
-## Tính năng nổi bật
+## Cài đặt & sử dụng
 
-- **Siêu nhẹ RAM & CPU:**
-  - Chạy nền chỉ tốn khoảng **~11 MB Private RAM** (~21 MB Working Set) và **~0.3% CPU** ngay cả khi phát GIF động 234 frame (800×599).
-  - **0.00% CPU** khi có cửa sổ khác (trình duyệt, game, IDE...) che khuất.
-  - Cửa sổ Cài đặt chạy tiến trình riêng (`--settings`), đóng xong giải phóng hoàn toàn RAM đồ họa.
-- **Gắn chặt lớp Desktop, không mất khi bấm `Win + D`:**
-  - Sử dụng `UpdateLayeredWindow` (hỗ trợ nền trong suốt per-pixel, tự động xuyên chuột ở vùng trống).
-  - Gắn trực tiếp vào lớp Desktop (`Progman` / `WorkerW` chứa `SHELLDLL_DefView`) nên luôn nằm dưới các ứng dụng khác và **không bị ẩn khi bấm `Win + D`**.
-- **Đọc & render trực tiếp file Excel (`.xlsx`) bằng Rust:**
-  - Không cần `excel2img` hay mở Excel ngầm.
-  - Đi kèm sẵn file `TKB.xlsx` mẫu trống (Thứ 2 → Thứ 6, sáng 5 tiết & chiều 5 tiết). Hỗ trợ tạo nhiều Sheet trong cùng 1 file Excel và **chuyển nhanh Sheet** ngay từ menu chuột phải hoặc giao diện Cài đặt.
-  - Giữ nguyên màu nền, màu theme Excel, ô gộp (merge), đường viền, chữ đậm và font tiếng Việt (`Calibri`, `Segoe UI`, `Arial`, `Tahoma`).
-  - Tự động tải lại khi bạn bấm lưu (`Ctrl + S`) trong Excel.
-- **Giao diện Cài đặt & Xem trước trực tiếp (Live Preview):**
-  - Chỉnh độ rộng từng cột, chiều cao dòng, cỡ chữ, font chữ, độ dày viền bảng.
-  - Thay đổi ảnh khung viền (JPG/PNG trong suốt) hoặc tự tạo khung màu/gradient bo góc.
-  - Thay đổi GIF/PNG nhân vật cho 2 trạng thái **Đóng (ngủ/chờ)** và **Mở (hoạt động)**, kéo thả trực tiếp nhân vật trên khung Preview để đặt vị trí X/Y, chỉnh kích thước, tốc độ GIF, lật ngang, cạnh gắn (Trái/Phải), độ cao màn hình, thời gian trượt, độ mờ, Always on Top.
-  - Xuất ảnh TKB hiện tại ra file `.png` chất lượng cao.
-
----
-
-## Hướng dẫn cài đặt
-
-1. Tải file **[CustomTimetable_Setup_v1.0.0.exe](https://github.com/GiaHuy-2546/App_CustomTimetable/raw/main/dist/CustomTimetable_Setup_v1.0.0.exe)**.
-2. Mở file vừa tải để chạy trình cài đặt (nếu Windows SmartScreen hiện cảnh báo ứng dụng chưa ký số, chọn **More info → Run anyway**).
-3. Chọn các tùy chọn mong muốn (tạo icon Desktop, **Tự động khởi động cùng Windows**) và nhấn **Install**.
-4. Sau khi cài xong, ứng dụng sẽ tự chạy trên màn hình Desktop và xuất hiện biểu tượng dưới **System Tray** (khay hệ thống góc dưới bên phải).
-
-### Hướng dẫn sử dụng nhanh
-
-- **Click chuột trái** vào nhân vật / thời khóa biểu: trượt mở ra hoặc thu gọn lại.
-- **Click chuột phải** vào widget hoặc biểu tượng ở **System Tray**:
-  - **Chọn trang (Sheet):** chuyển nhanh giữa các học kỳ trong file Excel.
-  - **Mở file Excel:** mở nhanh file `TKB.xlsx` để chỉnh sửa (lưu lại là widget tự cập nhật).
-  - **Cài đặt & Tùy chỉnh...:** mở giao diện chỉnh cột, đổi khung viền, đổi GIF nhân vật, xem trước trực tiếp (hoặc nhấp đúp vào biểu tượng System Tray).
-  - **Khởi động cùng Windows:** bật/tắt tự chạy khi mở máy.
-- Dữ liệu cấu hình và tài nguyên cá nhân được lưu tại `%APPDATA%\CustomTimetable`.
+1. Tải và mở file **CustomTimetable_Setup_v1.0.0.exe**.
+   *(Nếu Windows hiện cảnh báo SmartScreen, chọn **More info → Run anyway**.)*
+2. Bấm **Install** (có thể tích chọn tạo icon Desktop hoặc tự chạy khi mở máy).
+3. **Cách dùng hằng ngày:**
+   - **Click chuột trái** vào nhân vật để mở hoặc thu gọn thời khóa biểu.
+   - **Click chuột phải** vào widget (hoặc icon ở khay hệ thống góc phải dưới) để:
+     - Chuyển nhanh giữa các trang (học kỳ) trong file Excel.
+     - Mở file `TKB.xlsx` để sửa lịch học (bấm Lưu là tự cập nhật ngay).
+     - Mở **Cài đặt & Tùy chỉnh** để đổi GIF nhân vật, đổi khung viền, chỉnh độ rộng cột và vị trí.
+   - Bấm **`Win + D`** về màn hình chính vẫn giữ nguyên thời khóa biểu, không bị ẩn.
 
 ### Gỡ cài đặt
-
-- Mở **Windows Settings → Apps → Installed apps** (hoặc **Control Panel → Programs and Features**), tìm **CustomTimetable** và chọn **Uninstall** (hoặc mở shortcut **Gỡ cài đặt CustomTimetable** trong Start Menu).
+Vào **Windows Settings → Apps → Installed apps**, tìm **CustomTimetable** và chọn **Uninstall**.
 
 ---
 
-## Tự build từ mã nguồn (Dành cho lập trình viên)
+## Điểm nổi bật
 
-Yêu cầu:
-- [Rust](https://rustup.rs/) (`stable-x86_64-pc-windows-gnu` hoặc `msvc`)
-- [Inno Setup 6](https://jrsoftware.org/isinfo.php) (tùy chọn, dùng để đóng gói file `Setup.exe`)
+- **Rất nhẹ máy:** chạy nền chỉ tốn khoảng ~11–22 MB RAM, gần như không tốn CPU (tự tạm dừng hình động khi có cửa sổ khác che khuất).
+- **Dễ tùy chỉnh:** đổi GIF/ảnh nhân vật, kéo thả vị trí, đổi khung viền (hoặc chọn khung màu bo góc), đổi font và độ rộng cột có xem trước trực tiếp.
+- **Sửa bằng Excel quen thuộc:** có sẵn file `TKB.xlsx` mẫu (Thứ 2 → Thứ 6, sáng/chiều 5 tiết). Hỗ trợ tạo nhiều trang (HK1, HK2...) trong cùng một file và giữ nguyên màu ô, ô gộp, đường viền.
 
-Chạy lệnh sau trong PowerShell tại thư mục gốc dự án:
+---
+
+## Hình ảnh giao diện
+
+![Giao diện Cài đặt CustomTimetable](docs/preview_gui.png)
+
+![Thời khóa biểu mẫu](docs/preview_timetable.png)
+
+> *Ghi chú: Ảnh GIF nhân vật mặc định được tạo bằng AI từ ảnh trên mạng. Bạn có thể dễ dàng thay bằng ảnh/GIF của riêng mình trong mục Cài đặt.*
+
+---
+
+<details>
+<summary>Dành cho lập trình viên: Tự build từ mã nguồn</summary>
+
+Yêu cầu [Rust](https://rustup.rs/) và [Inno Setup 6](https://jrsoftware.org/isinfo.php) (tùy chọn để đóng gói bộ cài).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Kết quả build:
-- File thực thi: `target\release\CustomTimetable.exe`
-- Bộ cài đặt Windows: `dist\CustomTimetable_Setup_v1.0.0.exe`
+File đầu ra:
+- `target\release\CustomTimetable.exe`
+- `dist\CustomTimetable_Setup_v1.0.0.exe`
+
+</details>
